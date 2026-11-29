@@ -166,10 +166,10 @@ impl Hooks for Mod {
     /// A click on one of the editor's switches.
     fn screen_mouse_button_pressed_pre(
         &self,
-        host: &dyn ClientHost,
+        host: &mut dyn ClientHost,
         event: &mut ScreenMouseButtonPressedPreEvent<'_>,
     ) -> Flow {
-        editor::click(host, event)
+        editor::click(&*host, event)
     }
 
     /// What the editor's clicks queued goes out.
